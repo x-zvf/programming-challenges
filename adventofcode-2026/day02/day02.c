@@ -39,12 +39,10 @@ void readinput() {
 
 size_t walk() {
     char c;
-    int s;
     size_t i, p = 0;
     for (i = 0; i < len; i++) {
         c = steps[i];
-        s = (6 + (c - (p % 6))) % 6;
-        p += s > 0 ? s : 6;
+        p += 6 - (p + 6 - c) % 6;
     }
     return p;
 }

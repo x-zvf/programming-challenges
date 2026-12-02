@@ -15,10 +15,7 @@
 (defn walk [s]
   (reduce
     (fn [pos m]
-      (let [cur (mod pos 6)
-            delta (mod (+ 6 (- m cur)) 6)
-            step (if (= delta 0) 6 delta)]
-        (+ pos step))) 0 s))
+        (+ pos 6 (- (mod (- (+ pos 6) m) 6)))) 0 s))
 
 (defn part1 [txt]
   (walk (parse txt)))
