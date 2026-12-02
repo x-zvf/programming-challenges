@@ -6,7 +6,7 @@
 char steps[MAX_LEN];
 size_t len;
 
-void readinput() {
+static void readinput() {
     char c;
     while ((c = getchar()) != EOF) {
         switch (c) {
@@ -37,7 +37,7 @@ void readinput() {
     }
 }
 
-size_t walk() {
+static size_t walk() {
     char c;
     size_t i, p = 0;
     for (i = 0; i < len; i++) {
@@ -47,7 +47,7 @@ size_t walk() {
     return p;
 }
 
-int cmp_rev(const void *a, const void *b) {
+static int cmp_rev(const void *a, const void *b) {
     const char x = *(char *)a, y = *(char *)b;
     return x > y ? -1 : y > x ? 1 : 0;
 }
