@@ -1,32 +1,20 @@
 (ns day02
   (:require [clojure.string :as s]))
 
-(def c->n
-  {\r 6
-   \o 1
-   \y 2
-   \g 3
-   \b 4
-   \v 5})
-
-(defn parse [txt]
-  (mapv c->n (s/trim txt)))
-
-(defn walk [s]
-  (reduce
-    (fn [pos m]
-        (+ pos 6 (- (mod (- (+ pos 6) m) 6)))) 0 s))
+(defn solve [f txt]
+  (->> txt
+       clojure.string/trim
+       (mapv {\r 6 \o 1 \y 2 \g 3 \b 4 \v 5})
+       f
+       (reduce
+         (fn [pos m]
+           (+ pos 6 (- (mod (- (+ pos 6) m) 6)))) 0)))
 
 (defn part1 [txt]
-  (walk (parse txt)))
+  (solve identity txt))
 
 (defn part2 [txt]
-  (->> txt
-       parse
-       sort
-       reverse
-       walk))
-
+  (solve (comp reverse sort) txt))
 
 (comment
   (def input

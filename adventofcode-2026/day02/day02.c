@@ -28,8 +28,6 @@ static void readinput() {
         case 'v':
             steps[len++] = 5;
             break;
-        default:
-            continue;
         }
         if (len == MAX_LEN) {
             exit(1);
