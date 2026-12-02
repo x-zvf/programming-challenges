@@ -37,11 +37,12 @@ void readinput() {
     }
 }
 
-size_t walk(const char *steps) {
+size_t walk() {
     char c;
     int s;
-    size_t p = 0;
-    while ((c = *steps++)) {
+    size_t i, p = 0;
+    for (i = 0; i < len; i++) {
+        c = steps[i];
         s = (6 + (c - (p % 6))) % 6;
         p += s > 0 ? s : 6;
     }
@@ -56,9 +57,9 @@ int cmp_rev(const void *a, const void *b) {
 int main(void) {
     size_t p1, p2;
     readinput();
-    p1 = walk(steps);
+    p1 = walk();
     qsort(steps, len, 1, cmp_rev);
-    p2 = walk(steps);
+    p2 = walk();
 
     printf("%zu\n%zu\n", p1, p2);
     return 0;
