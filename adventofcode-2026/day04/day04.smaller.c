@@ -1,1 +1,1 @@
-char B[1<<20],R[1<<20],*p;j,n,a,i,c;f(char*s){for(i=0,c=1;c&&memset(R,0,++i);)for(j=0;(c=s[j])&&(c==63||(p=R+j%i,*p?*p==c:(*p=c)));j++);return i;}main(){while(~scanf("%s",B+n))a+=f(B+n),n+=j;printf("%d\n%d",a,f(B));}
+char B[1<<20],*s=B;a,i,j,k,c,p;main(n){do{n=~scanf("%s",s);s=n?s:B;for(i=0,c=1;c;)for(k=++i,c=0;k--&&!c;)for(p=0,j=k;(c=s[j])&&(c-63?!p?p=c:p==c:1);j+=i);a+=i;while(*s)s++;}while(n);printf("%d\n%d",a-i,i);}
