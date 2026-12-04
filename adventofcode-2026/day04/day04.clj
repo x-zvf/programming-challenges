@@ -52,5 +52,5 @@ b?g??
   (part1 sample); 16
   (part2 sample2); 16
   (part1 input); 7843
-  (part2 input); 1115
+  (part2 input); 1581
   )

@@ -1,0 +1,1 @@
+B[0xfffff],R[0xffff],L[0xffff],c,n,i,j,k,l,a;main(){while(~(B[n++]=c=getchar()))if(c<11)L[++l]=--n;for(L[2+l]=--n;k<l+2;k++){for(i=1;k!=l;i++){for(j=0;j<i;j++)R[j]=0;for(j=0;j<L[k+1]-L[k];j++){c=B[j+L[k]];if(c=='?')continue;if(R[j%i]&&R[j%i]!=c)break;R[j%i]=c;}if(j>=L[k+1]-L[k]){a+=i;break;}}}printf("%d\n%d",a-i,i);}
