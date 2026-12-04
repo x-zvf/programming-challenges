@@ -1,0 +1,1 @@
+char B[1<<20],R[1<<20],*p;j,n,a,i,c;f(char*s){for(i=0,c=1;c&&memset(R,0,++i);)for(j=0;(c=s[j])&&(c==63||(p=R+j%i,*p?*p==c:(*p=c)));j++);return i;}main(){while(~scanf("%s",B+n))a+=f(B+n),n+=j;printf("%d\n%d",a,f(B));}
